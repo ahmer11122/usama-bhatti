@@ -242,28 +242,23 @@ export function WhoSequence() {
             style={{ opacity: finalTextOpacity }}
           >
             {/* "Less noise. More impact." */}
-            <div className="absolute z-20 left-[60px] top-[368px] w-[628px] h-[154px]">
-              <div className="absolute capitalize font-['Satoshi',sans-serif] font-black text-[104px] leading-[0] left-0 top-0 tracking-[-2.08px] whitespace-nowrap">
-                <p className="mb-0">
-                  <span className="leading-[1.1] text-[#fffff9]">{"Less "}</span>
-                  <span className="leading-[1.1] text-[#2c2c2c]">noise.</span>
-                </p>
-                <p>
-                  <span className="leading-[1.1] text-[#fffff9]">{"More "}</span>
-                  <span className="leading-[1.1] text-[#2c2c2c]">impact.</span>
-                </p>
+            <div className="absolute z-20 left-[60px] top-[368px] w-max">
+              <div className="capitalize font-['Satoshi',sans-serif] font-black text-[104px] leading-[1.1] tracking-[-2.08px] text-balance">
+                <div className="mb-0">
+                  <span className="text-[#fffff9]">Less </span>
+                  <span className="text-[#2c2c2c]">noise.</span>
+                </div>
+                <div>
+                  <span className="text-[#fffff9]">More </span>
+                  <span className="text-[#2c2c2c]">impact.</span>
+                </div>
               </div>
             </div>
 
             {/* "I Design products and brands..." */}
-            <div className="absolute z-20 left-[1353px] top-[218px] w-[505px] h-[120px]">
-              <div className="absolute font-['Satoshi',sans-serif] h-[127px] leading-[0] left-0 top-0 w-[569px] whitespace-pre-wrap">
-                <p className="leading-[44px] mb-0 text-[44px] text-[#fffff9]">
-                  {"I Design products and brands that feel clear, human, and "}
-                </p>
-                <p className="font-bold leading-[44px] text-[44px] text-[#fffff9]">
-                  hard to forget.
-                </p>
+            <div className="absolute z-20 left-[1400px] top-[218px] max-w-[460px]">
+              <div className="font-['Satoshi',sans-serif] text-[44px] leading-[1.2] text-[#fffff9] text-pretty">
+                I Design products and brands that feel clear, human, and <span className="font-bold text-[#fffff9]">hard to forget.</span>
               </div>
             </div>
           </motion.div>

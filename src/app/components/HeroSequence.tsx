@@ -175,7 +175,7 @@ export function HeroSequence() {
           
           {/* Text 1 Container for Scroll transform */}
           <motion.div 
-            className="absolute top-[30%] lg:top-[calc(50%-10px)] left-[30px] lg:left-[60px] -translate-y-1/2 w-[90%] lg:w-[645px]"
+            className="absolute top-[30%] lg:top-[calc(50%-10px)] left-[30px] lg:left-[60px] -translate-y-1/2 w-[90%] lg:w-max lg:max-w-[calc(50vw-120px)]"
             style={{ opacity: textScrollOpacity, y: textScrollY }}
           >
             {/* Text 1 Inner for Mount animation */}
@@ -183,22 +183,22 @@ export function HeroSequence() {
               initial={{ opacity: 0, y: 30 }}
               animate={text1Controls}
             >
-              <div className="capitalize font-['Satoshi',sans-serif] font-black leading-[1.1] lg:leading-[110%] text-[#fffff9] text-[64px] md:text-[80px] lg:text-[104px] tracking-tight lg:tracking-[-2.08px] whitespace-nowrap">
-                <p className="mb-0">
+              <div className="capitalize font-['Satoshi',sans-serif] font-black leading-[1.1] text-[#fffff9] text-[clamp(44px,5.2vw,104px)] tracking-tight lg:tracking-[-2.08px]">
+                <div className="mb-0 whitespace-nowrap">
                   <span className="text-[#fffff9]">Less </span>
                   <span className="text-[#2c2c2c]">noise.</span>
-                </p>
-                <p className="mb-0">
+                </div>
+                <div className="mb-0 whitespace-nowrap">
                   <span className="text-[#fffff9]">More </span>
                   <span className="text-[#2c2c2c]">impact.</span>
-                </p>
+                </div>
               </div>
             </motion.div>
           </motion.div>
 
           {/* Text 2 Container for Scroll transform */}
           <motion.div 
-            className="absolute top-[60%] lg:top-[calc(50%-10px)] left-[30px] lg:left-[auto] right-[auto] lg:right-[60px] xl:right-[100px] 2xl:right-[150px] -translate-y-1/2 w-[90%] lg:w-[588px] lg:h-[127px]"
+            className="absolute top-[60%] lg:top-[calc(50%-10px)] left-[30px] lg:left-auto lg:right-[60px] -translate-y-1/2 w-[90%] lg:w-[calc(50vw-310px)] lg:max-w-[588px]"
             style={{ opacity: textScrollOpacity, y: textScrollY }}
           >
             {/* Text 2 Inner for Mount animation */}
@@ -206,9 +206,8 @@ export function HeroSequence() {
               initial={{ opacity: 0, y: 30 }}
               animate={text2Controls}
             >
-              <div className="font-['Satoshi',sans-serif] text-[#fffff9] text-[24px] md:text-[32px] lg:text-[44px] leading-tight lg:leading-[44px] tracking-tight">
-                <p className="font-normal text-[#fffff9] mb-0">I Design products and brands that feel clear, human, and</p>
-                <p className="font-bold text-[#fffff9] mb-0">hard to forget.</p>
+              <div className="font-['Satoshi',sans-serif] text-[#fffff9] text-[clamp(18px,2.2vw,44px)] leading-tight lg:leading-[1.2] tracking-tight text-pretty">
+                I Design products and brands that feel clear, human, and <span className="font-bold text-[#fffff9]">hard to forget.</span>
               </div>
             </motion.div>
           </motion.div>
