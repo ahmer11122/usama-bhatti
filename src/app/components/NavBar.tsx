@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 export function NavBar() {
   const [activeSection, setActiveSection] = useState<"index" | "about" | "work" | "contact">("index");
   const [shouldHide, setShouldHide] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,41 +44,48 @@ export function NavBar() {
     if (!(window as any).__scrollToSection || !(window as any).__getSectionOffsets) return;
     const offsets = (window as any).__getSectionOffsets();
 
-    if (target === "index") {
-      (window as any).__scrollToSection(offsets.hero, 1000, figmaEase);
-      if (window.scrollY > 100 && typeof (window as any).__onReturnToHero === "function") {
-        (window as any).__onReturnToHero();
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+
+    setTimeout(() => {
+      if (target === "index") {
+        (window as any).__scrollToSection(offsets.hero, undefined, undefined, undefined, true);
+        if (typeof (window as any).__onReturnToHero === "function") {
+          (window as any).__onReturnToHero();
+        }
+      } else if (target === "about") {
+        const f147 = offsets.about + 2.7 * window.innerHeight;
+        (window as any).__scrollToSection(f147, undefined, undefined, undefined, true);
+      } else if (target === "work") {
+        (window as any).__scrollToSection(offsets.work, undefined, undefined, undefined, true);
+      } else if (target === "contact") {
+        (window as any).__scrollToSection(offsets.contact, undefined, undefined, undefined, true);
       }
-    } else if (target === "about") {
-      const f146 = offsets.about + 1.5 * window.innerHeight;
-      const f147 = offsets.about + 2.7 * window.innerHeight;
-      (window as any).__scrollToSection(offsets.about, 1500, figmaEase, () => {
-        setTimeout(() => {
-          (window as any).__scrollToSection(f146, 1500, figmaEase, () => {
-            setTimeout(() => {
-              (window as any).__scrollToSection(f147, 2000, figmaEase);
-            }, 1);
-          });
-        }, 1);
-      });
-    } else if (target === "work") {
-      (window as any).__scrollToSection(offsets.work); // default Lenis smooth scroll
-    } else if (target === "contact") {
-      (window as any).__scrollToSection(offsets.contact); // default Lenis smooth scroll
-    }
+
+      setTimeout(() => {
+        setIsTransitioning(false);
+      }, 50);
+    }, 400);
   };
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ 
-        opacity: shouldHide ? 0 : 1, 
-        y: shouldHide ? -50 : 0,
-        pointerEvents: shouldHide ? "none" as any : "auto" as any
-      }}
-      transition={shouldHide ? { duration: 0.8, ease: figmaEase } : { duration: 1, ease: [0.16, 1, 0.3, 1], delay: window.scrollY > 100 ? 0 : 3.8 }}
-      className="fixed top-0 left-0 w-full z-50 mix-blend-difference pointer-events-none"
-    >
+    <>
+      <motion.div
+        className="fixed inset-0 bg-[#030301] z-[100] pointer-events-none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isTransitioning ? 1 : 0 }}
+        transition={{ duration: 0.4, ease: "easeInOut" }}
+      />
+      <motion.nav
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ 
+          opacity: shouldHide ? 0 : 1, 
+          y: shouldHide ? -50 : 0,
+          pointerEvents: shouldHide ? "none" as any : "auto" as any
+        }}
+        transition={shouldHide ? { duration: 0.8, ease: figmaEase } : { duration: 1, ease: [0.16, 1, 0.3, 1], delay: window.scrollY > 100 ? 0 : 3.8 }}
+        className="fixed top-0 left-0 w-full z-50 mix-blend-difference pointer-events-none"
+      >
       <div className="flex flex-row items-center justify-between px-[60px] py-[48px] w-full max-w-[1920px] mx-auto">
         <div 
           onClick={() => navigateTo("index")}
@@ -137,5 +145,6 @@ export function NavBar() {
         </div>
       </div>
     </motion.nav>
+    </>
   );
 }

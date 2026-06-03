@@ -16,6 +16,7 @@ const projects = [
     tags: ["UX Design", "Finance Mobile App", "Notion Case Study"],
     image: imgProject1,
     overlay: "rgba(0,0,0,0.2)",
+    link: "https://www.notion.so/awesomaa1/Bytekey-Fintech-App-1f044606a6a9803c9ac2cd76d2deb34b",
   },
   {
     number: "02",
@@ -23,6 +24,7 @@ const projects = [
     tags: ["UX Design", "Real Estate Ai Powered Calling Agent", "Notion Case Study"],
     image: imgProject2,
     overlay: "rgba(0,0,0,0.3)",
+    link: "https://app.notion.com/p/awesomaa1/Voxworks-AI-Calling-Dashboard-for-Real-Estate-21a44606a6a9809d9e44effb1b7c2488?pvs=23&assetsVersion=23.13.20260603.1354",
   },
   {
     number: "03",
@@ -30,6 +32,7 @@ const projects = [
     tags: ["UX Design", "Small Business Management Dashboard", "Case Study"],
     image: imgProject3,
     overlay: "rgba(0,0,0,0.25)",
+    link: "https://awesomaa1.notion.site/Citea-Small-Business-Management-19544606a6a980068bf9f7d0ac60d7b6",
   },
   {
     number: "04",
@@ -37,6 +40,7 @@ const projects = [
     tags: ["Brand Identity", "Behance"],
     image: imgProject4,
     overlay: "rgba(0,0,0,0.33)",
+    link: "https://www.behance.net/gallery/247909955/Mineral-Mama-Brand-Identity-Design",
   },
 ];
 
@@ -114,8 +118,11 @@ function ProjectCard({
   const imgX = useTransform(x, [1920, 416, -1614.02, -2400], [-100, 0, 100, 150], { ease: FE });
 
   return (
-    <motion.div
-      className="absolute overflow-clip"
+    <motion.a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="absolute overflow-clip block cursor-pointer"
       style={{
         x,
         y: cardY,
@@ -211,7 +218,7 @@ function ProjectCard({
           ))}
         </motion.div>
       </motion.div>
-    </motion.div>
+    </motion.a>
   );
 }
 

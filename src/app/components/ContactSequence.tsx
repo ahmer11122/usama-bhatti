@@ -157,7 +157,8 @@ export function ContactSequence() {
                 <div style={{ color: "#2C2C2C" }}>Together.</div>
               </div>
               
-              <button
+              <a
+                href="mailto:oxama7287@gmail.com"
                 style={{
                   display: "flex",
                   width: "351px",
@@ -171,11 +172,12 @@ export function ContactSequence() {
                   fontSize: "20px",
                   fontWeight: 500,
                   border: "none",
-                  cursor: "pointer"
+                  cursor: "pointer",
+                  textDecoration: "none"
                 }}
               >
                 start a conversation
-              </button>
+              </a>
             </div>
 
             {/* Symmetrical Right Side Block: Socials */}
@@ -207,10 +209,16 @@ export function ContactSequence() {
               </div>
               
               <div style={{ display: "flex", flexDirection: "row", gap: "17.57px" }}>
-                {["Ig", "In", "Be"].map((social) => (
+                {[
+                  { name: "Ig", url: "https://www.instagram.com/awesomaa1" },
+                  { name: "In", url: "https://www.linkedin.com/in/awesomaa1/" },
+                  { name: "Be", url: "https://www.behance.net/awesomaa1" }
+                ].map((social) => (
                   <a
-                    key={social}
-                    href="#"
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                       color: "#2C2C2C",
                       fontFamily: "'Satoshi', sans-serif",
@@ -223,7 +231,7 @@ export function ContactSequence() {
                       display: "block"
                     }}
                   >
-                    {social}
+                    {social.name}
                   </a>
                 ))}
               </div>
