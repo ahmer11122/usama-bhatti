@@ -44,13 +44,14 @@ export default function App() {
       targetY: number, 
       customDuration?: number, 
       customEase?: (t: number) => number,
-      onComplete?: () => void
+      onComplete?: () => void,
+      immediate: boolean = false
     ) => {
       if (!lenisRef.current) return;
       lenisRef.current.scrollTo(targetY, {
         duration: customDuration !== undefined ? customDuration / 1000 : 1.2, // convert to seconds
         easing: customEase,
-        immediate: false,
+        immediate: immediate,
         onComplete,
       });
     };
